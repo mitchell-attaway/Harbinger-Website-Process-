@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbinger — Website Project Timeline</title>
+<style>
+  :root {
+    --clr-bg: #0f1117;
+    --clr-surface: #1a1d27;
+    --clr-surface-hover: #22262f;
+    --clr-border: #2a2e3a;
+    --clr-text: #e8eaed;
+    --clr-text-muted: #9aa0ad;
+    --clr-text-dim: #6b7280;
+    --clr-accent: #6366f1;
+    --clr-accent-glow: rgba(99,102,241,.15);
+
+    --clr-phase1: #6366f1;
+    --clr-phase1-bg: rgba(99,102,241,.12);
+    --clr-phase2: #f59e0b;
+    --clr-phase2-bg: rgba(245,158,11,.12);
+    --clr-phase3: #10b981;
+    --clr-phase3-bg: rgba(16,185,129,.12);
+    --clr-phase4: #ec4899;
+    --clr-phase4-bg: rgba(236,72,153,.12);
+    --clr-phase5: #3b82f6;
+    --clr-phase5-bg: rgba(59,130,246,.12);
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: .25s cubic-bezier(.4,0,.2,1);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  .header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 28px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--clr-accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #fff;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+  .header h1 span { color: var(--clr-text-muted); font-weight: 400; }
+  .header-controls { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font);
+  }
+  .btn:hover { background: var(--clr-surface-hover); border-color: #3a3e4a; }
+  .btn.active { background: var(--clr-accent); border-color: var(--clr-accent); color: #fff; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .select-wrap select {
+    appearance: none;
+    padding: 8px 32px 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: var(--transition);
+  }
+  .select-wrap select:hover { border-color: #3a3e4a; }
+  .select-wrap::after {
+    content: '';
+    position: absolute; right: 10px;
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--clr-text-muted);
+    pointer-events: none;
+  }
+
+  /* ── Overview Bar ───────────────────────────────── */
+  .overview-section {
+    max-width: 1400px;
+    margin: 32px auto 0;
+    padding: 0 40px;
+  }
+  .overview-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--clr-text-dim);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .overview-bar {
+    display: flex;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    position: relative;
+  }
+  .overview-segment {
+    flex: var(--flex);
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid rgba(255,255,255,.06);
+  }
+  .overview-segment:last-child { border-right: none; }
+  .overview-segment:hover { filter: brightness(1.15); }
+  .overview-segment.is-current::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: #fff;
+    border-radius: 3px 3px 0 0;
+  }
+  .overview-segment .seg-phase {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    opacity: .7;
+  }
+  .overview-segment .seg-name {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .overview-segment .seg-duration {
+    font-size: 11px;
+    opacity: .6;
+    margin-top: 2px;
+  }
+
+  /* "You Are Here" indicator */
+  .here-marker {
+    display: none;
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: var(--clr-bg);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  .here-marker::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #fff;
+  }
+  .overview-segment.is-current .here-marker { display: block; }
+
+  /* ── Total Duration Bar ─────────────────────────── */
+  .total-bar {
+    max-width: 1400px;
+    margin: 16px auto 0;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .total-bar .total-label {
+    font-size: 13px; color: var(--clr-text-muted); font-weight: 500;
+  }
+  .total-bar .total-label strong { color: var(--clr-text); }
+
+  /* ── Phase Cards ────────────────────────────────── */
+  .phases-section {
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 40px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .phase-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .phase-card:hover { border-color: #3a3e4a; }
+  .phase-card.is-current { border-color: rgba(255,255,255,.2); box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+  }
+  .phase-header:hover { background: var(--clr-surface-hover); }
+
+  .phase-indicator {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .phase-header-info { flex: 1; min-width: 0; }
+  .phase-header-info .phase-num {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    opacity: .6;
+  }
+  .phase-header-info h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    margin-top: 1px;
+  }
+  .phase-header-info .phase-objective {
+    font-size: 13px;
+    color: var(--clr-text-muted);
+    margin-top: 2px;
+  }
+
+  .phase-meta {
+    display: flex; align-items: center; gap: 20px;
+    flex-shrink: 0;
+  }
+  .phase-meta-item {
+    text-align: right;
+  }
+  .phase-meta-item .meta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--clr-text-dim);
+    font-weight: 600;
+  }
+  .phase-meta-item .meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .phase-toggle {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  .phase-toggle svg {
+    width: 18px; height: 18px;
+    color: var(--clr-text-muted);
+    transition: var(--transition);
+  }
+  .phase-card.expanded .phase-toggle svg { transform: rotate(180deg); }
+
+  .phase-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s cubic-bezier(.4,0,.2,1);
+  }
+  .phase-card.expanded .phase-body {
+    max-height: 2000px;
+  }
+
+  .phase-body-inner {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--clr-border);
+    padding-top: 24px;
+  }
+
+  .phase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .phase-col h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--clr-text-dim);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .phase-col h3 .icon { font-size: 14px; }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .task-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.03);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.5;
+    position: relative;
+    transition: var(--transition);
+  }
+  .task-list li:hover { background: rgba(255,255,255,.06); }
+  .task-list li .task-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .role-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .role-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--clr-border);
+    background: rgba(255,255,255,.03);
+  }
+  .role-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .dep-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .dep-list li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px;
+    color: var(--clr-text-muted);
+    line-height: 1.5;
+  }
+  .dep-list li .dep-icon { color: var(--clr-text-dim); flex-shrink: 0; margin-top: 2px; }
+
+  .deliverable-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .deliverable-list li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: rgba(255,255,255,.03);
+    border-radius: var(--radius-sm);
+  }
+  .deliverable-list li .check { flex-shrink: 0; margin-top: 1px; }
+
+  .exit-criteria {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--clr-text-muted);
+    background: rgba(255,255,255,.02);
+  }
+
+  /* ── Duration Table ────────────────────────────── */
+  .duration-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .duration-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--clr-text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .duration-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .duration-table tr:last-child td { border-bottom: none; }
+
+  /* ── Tooltip ───────────────────────────────────── */
+  .tooltip {
+    position: fixed;
+    background: #2a2e3a;
+    color: var(--clr-text);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    max-width: 260px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    line-height: 1.5;
+  }
+  .tooltip.visible { opacity: 1; }
+
+  /* ── Set Current Phase Context Menu ─────────── */
+  .ctx-menu {
+    position: fixed;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    z-index: 300;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    display: none;
+  }
+  .ctx-menu.visible { display: block; }
+  .ctx-menu button {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: var(--clr-text);
+    font-size: 13px;
+    font-family: var(--font);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .ctx-menu button:hover { background: var(--clr-surface-hover); }
+
+  /* ── Responsive ─────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .header { padding: 20px 24px; }
+    .overview-section, .phases-section, .total-bar { padding-left: 24px; padding-right: 24px; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .phase-meta { gap: 12px; }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-controls { flex-wrap: wrap; }
+    .overview-bar { flex-direction: column; }
+    .overview-segment { border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .overview-segment:last-child { border-bottom: none; }
+    .overview-segment.is-current::after {
+      bottom: auto; top: 0; left: 0; right: auto;
+      width: 3px; height: 100%;
+      border-radius: 0 3px 3px 0;
+    }
+    .phase-header { flex-wrap: wrap; gap: 12px; }
+    .phase-meta { width: 100%; justify-content: flex-start; }
+    .header { padding: 16px 16px; }
+    .overview-section, .phases-section, .total-bar { padding-left: 16px; padding-right: 16px; }
+  }
+
+  /* ── Animations ─────────────────────────────────── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .phase-card { animation: fadeInUp .4s ease both; }
+  .phase-card:nth-child(2) { animation-delay: .05s; }
+  .phase-card:nth-child(3) { animation-delay: .1s; }
+  .phase-card:nth-child(4) { animation-delay: .15s; }
+  .phase-card:nth-child(5) { animation-delay: .2s; }
+</style>
+</head>
+<body>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- Context menu -->
+<div class="ctx-menu" id="ctxMenu">
+  <button onclick="setCurrentPhase(ctxPhaseIdx)">Set as current phase</button>
+  <button onclick="clearCurrentPhase()">Clear current marker</button>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo-mark">H</div>
+      <h1>Website Project Timeline <span>— Harbinger Marketing</span></h1>
+    </div>
+    <div class="header-controls">
+      <div class="select-wrap">
+        <select id="siteType" onchange="updateSiteType(this.value)">
+          <option value="template">Template (8–12 wks)</option>
+          <option value="semi" selected>Semi-Custom (12–16 wks)</option>
+          <option value="custom">Fully Custom (16+ wks)</option>
+        </select>
+      </div>
+      <button class="btn" id="expandAllBtn" onclick="toggleExpandAll()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        Expand All
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Overview Bar -->
+<section class="overview-section">
+  <div class="overview-label">Project Phases — <span id="overviewType">Semi-Custom</span></div>
+  <div class="overview-bar" id="overviewBar"></div>
+</section>
+
+<!-- Total Duration -->
+<div class="total-bar">
+  <div class="total-label">Total estimated duration: <strong id="totalDuration">12–16 weeks</strong></div>
+  <div class="total-label" style="font-size:11px;color:var(--clr-text-dim)">Right-click a phase to set "You Are Here"</div>
+</div>
+
+<!-- Phase Cards -->
+<section class="phases-section" id="phasesSection"></section>
+
+<script>
+// ── Data ──────────────────────────────────────────
+const phases = [
+  {
+    id: 1,
+    name: "Design & Planning",
+    objective: "Lock direction before build begins",
+    color: "var(--clr-phase1)",
+    bg: "var(--clr-phase1-bg)",
+    durations: { template: "1–2 weeks", semi: "2–3 weeks", custom: "3–4 weeks" },
+    flex: { template: 1.5, semi: 2.5, custom: 3.5 },
+    primaryContact: "Creative Director (David Harbin)",
+    tasks: [
+      { text: "Internal review of homepage design (Figma or developed)", tip: "MD leads review of homepage mockups before presenting to partner" },
+      { text: "Review Website Plan & Sitemap", tip: "Single source of truth for page structure, content requirements, design specs, and dev expectations" },
+      { text: "SEO keyword research & approval", tip: "Keyword strategy informs both content creation and campaign strategy" },
+      { text: "Partner presentation & homepage sign-off", tip: "Walk partner through Website Plan to ensure full comprehension before build" },
+      { text: "Secondary page Figma designs (fully custom only)", tip: "Required for fully custom projects before development can proceed" },
+      { text: "Campaign strategy initiation (follows keyword approval)", tip: "Begins once SEO keywords are approved by partner" }
+    ],
+    responsible: [
+      { role: "Marketing Director", desc: "Leads internal review & partner walkthrough", color: "#6366f1" },
+      { role: "Creative Director", desc: "Oversees design direction", color: "#a78bfa" },
+      { role: "SEO Team", desc: "Keyword research & strategy", color: "#34d399" },
+      { role: "Client / Partner", desc: "Approvals & feedback", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Homepage design approval",
+      "Website Plan & Sitemap sign-off",
+      "SEO keyword approval",
+      "Secondary page designs (custom only)"
+    ],
+    dependencies: [
+      "Homepage approval speed",
+      "Sitemap clarity and scope alignment",
+      "Customization level determines timeline"
+    ],
+    exitCriteria: "Design direction and site structure are finalized with no open questions that would affect build."
+  },
+  {
+    id: 2,
+    name: "Development & Content Generation",
+    objective: "Build site foundation while preparing content for upload",
+    color: "var(--clr-phase2)",
+    bg: "var(--clr-phase2-bg)",
+    durations: { template: "2–3 weeks", semi: "2–4 weeks", custom: "4–6 weeks" },
+    flex: { template: 2.5, semi: 3, custom: 5 },
+    primaryContact: "Project Manager",
+    tasks: [
+      { text: "Secondary pages developed", tip: "Development team builds out all pages based on approved plan and sitemap" },
+      { text: "Content Document created & populated", tip: "Includes SEO-informed copy, icons, media (post-photoshoot), and partner-provided materials" },
+      { text: "MC provides content document & SEO keyword mapping to content team", tip: "Marketing Coordinator hands off organized content brief" },
+      { text: "Copywriting with SEO integration", tip: "Copy is written with keyword strategy baked in from the start" },
+      { text: "Internal content review by MD/Coordinator", tip: "Review for messaging accuracy and brand alignment" },
+      { text: "SEO team reviews copy", tip: "SEO reviews copy only — separate from full site audit" }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Page builds & technical work", color: "#3b82f6" },
+      { role: "Marketing Coordinator", desc: "Content doc management", color: "#f472b6" },
+      { role: "Marketing Director", desc: "Content review & messaging", color: "#6366f1" },
+      { role: "SEO Team", desc: "Copy review", color: "#34d399" },
+      { role: "Client / Partner", desc: "Provides assets & materials", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Developed secondary pages",
+      "Completed Content Document",
+      "SEO-reviewed copy",
+      "All media & assets collected"
+    ],
+    dependencies: [
+      "Phase 1 approvals must be complete",
+      "Content volume and complexity",
+      "Media availability & photoshoot timing",
+      "Partner asset delivery"
+    ],
+    exitCriteria: "Website developed and content document ready for development team upload.",
+    note: "Page development and content generation occur concurrently, not sequentially."
+  },
+  {
+    id: 3,
+    name: "QA & Content Upload",
+    objective: "Ensure technical stability and content accuracy",
+    color: "var(--clr-phase3)",
+    bg: "var(--clr-phase3-bg)",
+    durations: { template: "2–3 days", semi: "~1 week", custom: "1–2 weeks" },
+    flex: { template: 0.5, semi: 1, custom: 1.5 },
+    primaryContact: "Project Manager",
+    tasks: [
+      { text: "Development team conducts technical testing", tip: "Full QA across browsers, devices, and functionality" },
+      { text: "MC formally hands off Content Document to PM", tip: "Official handoff marks content readiness for upload" },
+      { text: "Development team uploads approved content to site", tip: "All copy, media, and assets populated on live pages" }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Technical testing & content upload", color: "#3b82f6" },
+      { role: "Marketing Coordinator", desc: "Content Document handoff", color: "#f472b6" },
+      { role: "Project Manager", desc: "Coordinates handoff", color: "#fb923c" }
+    ],
+    deliverables: [
+      "Technically tested website",
+      "Content uploaded to all pages",
+      "Site ready for review"
+    ],
+    dependencies: [
+      "Content Document completeness at handoff",
+      "Technical build complexity",
+      "Page volume for population"
+    ],
+    exitCriteria: "The site is stable and ready for review.",
+    note: "If Content Document remains incomplete after page completion, teams proceed with site audits while retroactively populating content."
+  },
+  {
+    id: 4,
+    name: "Internal & Partner Audits",
+    objective: "Review for accuracy, clarity, completeness, and launch readiness",
+    color: "var(--clr-phase4)",
+    bg: "var(--clr-phase4-bg)",
+    durations: { template: "4–5 weeks", semi: "3–4 weeks", custom: "2–4 weeks" },
+    flex: { template: 4.5, semi: 3.5, custom: 3 },
+    primaryContact: "Marketing Director & Coordinator",
+    tasks: [
+      { text: "Internal audits by MD and MC", tip: "Marketing Director and Coordinator review full site for accuracy" },
+      { text: "Internal revision rounds completed", tip: "Iterative fixes based on internal review findings" },
+      { text: "Partner reviews website", tip: "Client gets access to review site for feedback and approval" },
+      { text: "Partner revision rounds completed", tip: "Dev team implements client-requested changes" },
+      { text: "SEO team reviews optimization", tip: "Separate SEO audit running concurrently with partner review" }
+    ],
+    responsible: [
+      { role: "Marketing Director", desc: "Leads internal audit", color: "#6366f1" },
+      { role: "Marketing Coordinator", desc: "Internal audit support", color: "#f472b6" },
+      { role: "SEO Team", desc: "Optimization review", color: "#34d399" },
+      { role: "Development Team", desc: "Implements revisions", color: "#3b82f6" },
+      { role: "Client / Partner", desc: "Reviews & approves site", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Internal audit completed",
+      "All revision rounds resolved",
+      "Partner approval secured",
+      "SEO audit completed"
+    ],
+    dependencies: [
+      "Number of revision rounds",
+      "Partner responsiveness & availability",
+      "Scope discipline during review — no new scope"
+    ],
+    exitCriteria: "Site approved for launch — accuracy, clarity, completeness confirmed."
+  },
+  {
+    id: 5,
+    name: "Launch",
+    objective: "Launch intentionally and cleanly",
+    color: "var(--clr-phase5)",
+    bg: "var(--clr-phase5-bg)",
+    durations: { template: "~1 week", semi: "~1 week", custom: "~1 week" },
+    flex: { template: 1, semi: 1, custom: 1 },
+    primaryContact: "Project Manager & Development Team",
+    tasks: [
+      { text: "Website prepared for launch", tip: "Final technical checks, DNS configuration, and deployment prep" },
+      { text: "Website goes live", tip: "Site deployed and publicly accessible" },
+      { text: "SEO post-launch: schema markup", tip: "Structured data added for search engine visibility" },
+      { text: "SEO post-launch: image alt tags", tip: "All images receive descriptive alt tags for accessibility and SEO" },
+      { text: "SEO post-launch: final revisions", tip: "Last SEO-related tweaks based on live site review" }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Deployment & technical prep", color: "#3b82f6" },
+      { role: "Project Manager", desc: "Launch coordination", color: "#fb923c" },
+      { role: "SEO Team", desc: "Post-launch optimization", color: "#34d399" }
+    ],
+    deliverables: [
+      "Live website",
+      "Schema markup implemented",
+      "Image alt tags completed",
+      "Final SEO revisions applied"
+    ],
+    dependencies: [
+      "Final approvals from partner",
+      "Technical dependencies resolved",
+      "SEO asset availability"
+    ],
+    exitCriteria: "Website live and optimized."
+  }
+];
+
+const totalDurations = {
+  template: "8–12 weeks",
+  semi: "12–16 weeks",
+  custom: "16+ weeks"
+};
+
+const typeLabels = {
+  template: "Template",
+  semi: "Semi-Custom",
+  custom: "Fully Custom"
+};
+
+let currentType = "semi";
+let currentPhaseIdx = -1;
+let allExpanded = false;
+let ctxPhaseIdx = -1;
+
+// ── Render ────────────────────────────────────────
+function render() {
+  renderOverview();
+  renderPhases();
+  document.getElementById("totalDuration").textContent = totalDurations[currentType];
+  document.getElementById("overviewType").textContent = typeLabels[currentType];
+}
+
+function renderOverview() {
+  const bar = document.getElementById("overviewBar");
+  bar.innerHTML = "";
+  phases.forEach((p, i) => {
+    const seg = document.createElement("div");
+    seg.className = "overview-segment" + (i === currentPhaseIdx ? " is-current" : "");
+    seg.style.cssText = `--flex:${p.flex[currentType]}; background:${p.bg};`;
+    seg.innerHTML = `
+      <div class="here-marker">You Are Here</div>
+      <div class="seg-phase" style="color:${p.color}">Phase ${p.id}</div>
+      <div class="seg-name">${p.name}</div>
+      <div class="seg-duration">${p.durations[currentType]}</div>
+    `;
+    seg.addEventListener("click", () => scrollToPhase(i));
+    seg.addEventListener("contextmenu", (e) => showCtxMenu(e, i));
+    bar.appendChild(seg);
+  });
+}
+
+function renderPhases() {
+  const section = document.getElementById("phasesSection");
+  section.innerHTML = "";
+  phases.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "phase-card" + (i === currentPhaseIdx ? " is-current" : "");
+    card.id = `phase-${i}`;
+    card.innerHTML = `
+      <div class="phase-header" onclick="togglePhase(${i})">
+        <div class="phase-indicator" style="background:${p.bg}; color:${p.color}">${p.id}</div>
+        <div class="phase-header-info">
+          <div class="phase-num">Phase ${String(p.id).padStart(2, "0")}</div>
+          <h2>${p.name}</h2>
+          <div class="phase-objective">${p.objective}</div>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-meta-item">
+            <div class="meta-label">Duration</div>
+            <div class="meta-value phase-duration">${p.durations[currentType]}</div>
+          </div>
+          <div class="phase-meta-item">
+            <div class="meta-label">Contact</div>
+            <div class="meta-value" style="font-size:12px;max-width:160px;">${p.primaryContact}</div>
+          </div>
+        </div>
+        <div class="phase-toggle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-body-inner">
+          ${p.note ? `<div style="padding:10px 14px;background:rgba(255,255,255,.04);border-radius:var(--radius-sm);font-size:13px;color:var(--clr-text-muted);margin-bottom:20px;border-left:3px solid ${p.color};">${p.note}</div>` : ""}
+          <div class="phase-grid">
+            <div class="phase-col">
+              <h3><span class="icon">&#9881;</span> Key Tasks</h3>
+              <ul class="task-list">
+                ${p.tasks.map(t => `
+                  <li data-tip="${t.tip}">
+                    <span class="task-dot" style="background:${p.color}"></span>
+                    <span>${t.text}</span>
+                  </li>
+                `).join("")}
+              </ul>
+
+              <h3 style="margin-top:20px"><span class="icon">&#9888;</span> Dependencies & Factors</h3>
+              <ul class="dep-list">
+                ${p.dependencies.map(d => `
+                  <li><span class="dep-icon">&#8594;</span> ${d}</li>
+                `).join("")}
+              </ul>
+            </div>
+            <div class="phase-col">
+              <h3><span class="icon">&#9733;</span> Responsible Parties</h3>
+              <div class="role-tags">
+                ${p.responsible.map(r => `
+                  <span class="role-tag" data-tip="${r.desc}">
+                    <span class="dot" style="background:${r.color}"></span>
+                    ${r.role}
+                  </span>
+                `).join("")}
+              </div>
+
+              <h3 style="margin-top:20px"><span class="icon">&#10003;</span> Client-Facing Deliverables</h3>
+              <ul class="deliverable-list">
+                ${p.deliverables.map(d => `
+                  <li><span class="check" style="color:${p.color}">&#10003;</span> ${d}</li>
+                `).join("")}
+              </ul>
+
+              <h3 style="margin-top:20px"><span class="icon">&#9201;</span> Duration by Type</h3>
+              <table class="duration-table">
+                <thead><tr><th>Type</th><th>Duration</th></tr></thead>
+                <tbody>
+                  <tr><td>Template</td><td>${p.durations.template}</td></tr>
+                  <tr><td>Semi-Custom</td><td>${p.durations.semi}</td></tr>
+                  <tr><td>Fully Custom</td><td>${p.durations.custom}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="exit-criteria" style="border-left-color:${p.color};">
+            <strong>Exit Criteria:</strong> ${p.exitCriteria}
+          </div>
+        </div>
+      </div>
+    `;
+    section.appendChild(card);
+  });
+  attachTooltips();
+}
+
+// ── Interactions ──────────────────────────────────
+function togglePhase(idx) {
+  const card = document.getElementById(`phase-${idx}`);
+  card.classList.toggle("expanded");
+}
+
+function toggleExpandAll() {
+  allExpanded = !allExpanded;
+  const btn = document.getElementById("expandAllBtn");
+  btn.innerHTML = allExpanded
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Collapse All`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Expand All`;
+  document.querySelectorAll(".phase-card").forEach(card => {
+    card.classList.toggle("expanded", allExpanded);
+  });
+}
+
+function scrollToPhase(idx) {
+  const el = document.getElementById(`phase-${idx}`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Briefly flash
+    el.style.boxShadow = `0 0 0 2px ${phases[idx].color}`;
+    setTimeout(() => { el.style.boxShadow = ""; }, 1200);
+  }
+}
+
+function updateSiteType(type) {
+  currentType = type;
+  render();
+}
+
+// ── "You Are Here" ───────────────────────────────
+function showCtxMenu(e, idx) {
+  e.preventDefault();
+  ctxPhaseIdx = idx;
+  const menu = document.getElementById("ctxMenu");
+  menu.style.left = e.clientX + "px";
+  menu.style.top = e.clientY + "px";
+  menu.classList.add("visible");
+}
+
+function setCurrentPhase(idx) {
+  currentPhaseIdx = idx;
+  closeCtxMenu();
+  render();
+}
+
+function clearCurrentPhase() {
+  currentPhaseIdx = -1;
+  closeCtxMenu();
+  render();
+}
+
+function closeCtxMenu() {
+  document.getElementById("ctxMenu").classList.remove("visible");
+}
+
+document.addEventListener("click", closeCtxMenu);
+
+// ── Tooltips ─────────────────────────────────────
+function attachTooltips() {
+  const tip = document.getElementById("tooltip");
+  document.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mouseenter", (e) => {
+      tip.textContent = el.dataset.tip;
+      tip.classList.add("visible");
+      positionTooltip(e);
+    });
+    el.addEventListener("mousemove", positionTooltip);
+    el.addEventListener("mouseleave", () => {
+      tip.classList.remove("visible");
+    });
+  });
+}
+
+function positionTooltip(e) {
+  const tip = document.getElementById("tooltip");
+  let x = e.clientX + 12;
+  let y = e.clientY + 12;
+  if (x + 280 > window.innerWidth) x = e.clientX - 280;
+  if (y + 60 > window.innerHeight) y = e.clientY - 60;
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+
+// ── Init ─────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
