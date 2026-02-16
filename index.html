@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Project Timeline — Harbinger Marketing</title>
+<meta name="description" content="Interactive timeline dashboard for Harbinger Marketing website projects. Track phases, tasks, deliverables, and progress for Webflow template site builds.">
+<meta name="theme-color" content="#0f1117">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Website Project Timeline — Harbinger Marketing">
+<meta property="og:description" content="Interactive timeline dashboard for tracking website project phases, tasks, and deliverables.">
+<meta property="og:type" content="website">
+
+<!-- Inline SVG Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='72' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>H</text></svg>">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+<style>
+  /* ── Design Tokens ────────────────────────────────── */
+  :root {
+    --clr-bg: #0f1117;
+    --clr-surface: #1a1d27;
+    --clr-surface-hover: #22262f;
+    --clr-border: #2a2e3a;
+    --clr-border-hover: #3a3e4a;
+    --clr-text: #e8eaed;
+    --clr-text-muted: #9aa0ad;
+    --clr-text-dim: #6b7280;
+    --clr-accent: #6366f1;
+
+    --clr-phase1: #6366f1;  --clr-phase1-bg: rgba(99,102,241,.12);
+    --clr-phase2: #f59e0b;  --clr-phase2-bg: rgba(245,158,11,.12);
+    --clr-phase3: #10b981;  --clr-phase3-bg: rgba(16,185,129,.12);
+    --clr-phase4: #ec4899;  --clr-phase4-bg: rgba(236,72,153,.12);
+    --clr-phase5: #3b82f6;  --clr-phase5-bg: rgba(59,130,246,.12);
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --ease: cubic-bezier(.4,0,.2,1);
+    --transition: .25s var(--ease);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* ── Reset ────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Header ───────────────────────────────────────── */
+  .header {
+    background: rgba(26,29,39,.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--clr-accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px; color: #fff;
+    flex-shrink: 0;
+  }
+  .header-title { font-size: 18px; font-weight: 700; letter-spacing: -.3px; white-space: nowrap; }
+  .header-title span { color: var(--clr-text-muted); font-weight: 400; }
+  .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* ── Shared button / select ───────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font);
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--clr-surface-hover); border-color: var(--clr-border-hover); }
+  .btn:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
+  .btn.active, .btn.active:hover { background: var(--clr-accent); border-color: var(--clr-accent); color: #fff; }
+  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  .select-wrap { position: relative; display: inline-flex; }
+  .select-wrap select {
+    appearance: none;
+    padding: 7px 30px 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: var(--transition);
+  }
+  .select-wrap select:hover { border-color: var(--clr-border-hover); }
+  .select-wrap select:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
+  .select-wrap::after {
+    content: ''; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid var(--clr-text-muted);
+    pointer-events: none;
+  }
+
+  /* ── Client Name Input ────────────────────────────── */
+  .client-input {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px; font-weight: 500;
+    font-family: var(--font);
+    width: 180px;
+    transition: var(--transition);
+  }
+  .client-input::placeholder { color: var(--clr-text-dim); }
+  .client-input:hover { border-color: var(--clr-border-hover); }
+  .client-input:focus { outline: 2px solid var(--clr-accent); outline-offset: 2px; border-color: transparent; }
+
+  /* ── Progress Summary ─────────────────────────────── */
+  .progress-section {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    padding: 0 40px;
+  }
+  .progress-row {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .progress-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--clr-text-dim);
+    font-weight: 600;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--clr-surface);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 200px;
+    border: 1px solid var(--clr-border);
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--clr-phase1), var(--clr-phase2), var(--clr-phase3), var(--clr-phase4), var(--clr-phase5));
+    transition: width .5s var(--ease);
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    white-space: nowrap;
+  }
+  .progress-text strong { color: var(--clr-text); }
+  .client-name-display {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-accent);
+    margin-left: auto;
+  }
+
+  /* ── Overview Bar ─────────────────────────────────── */
+  .overview-section {
+    max-width: 1400px;
+    margin: 20px auto 0;
+    padding: 0 40px;
+  }
+  .overview-bar {
+    display: flex;
+    border-radius: var(--radius);
+    overflow: visible;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    position: relative;
+  }
+  .overview-segment {
+    flex: var(--flex);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border-right: 1px solid rgba(255,255,255,.06);
+    user-select: none;
+  }
+  .overview-segment:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .overview-segment:last-child { border-right: none; border-radius: 0 var(--radius) var(--radius) 0; }
+  .overview-segment:hover { filter: brightness(1.2); }
+  .overview-segment.is-current { z-index: 2; }
+  .overview-segment.is-current::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 3px;
+    background: #fff;
+    border-radius: 0 0 3px 3px;
+  }
+  .overview-segment .seg-phase {
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .8px; opacity: .7;
+  }
+  .overview-segment .seg-name {
+    font-size: 13px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .overview-segment .seg-duration {
+    font-size: 10px; opacity: .55; margin-top: 1px;
+  }
+  .here-marker {
+    display: none;
+    position: absolute;
+    top: -28px; left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: var(--clr-bg);
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 3;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    pointer-events: none;
+  }
+  .here-marker::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #fff;
+  }
+  .overview-segment.is-current .here-marker { display: block; }
+  .completed-segment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.06);
+    pointer-events: none;
+  }
+
+  /* ── Info Row ─────────────────────────────────────── */
+  .info-row {
+    max-width: 1400px;
+    margin: 12px auto 0;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .info-row .info-text {
+    font-size: 12px; color: var(--clr-text-dim); font-weight: 500;
+  }
+  .info-row .info-text strong { color: var(--clr-text-muted); }
+  .info-row .info-hint {
+    font-size: 11px; color: var(--clr-text-dim);
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ── Phase Cards ──────────────────────────────────── */
+  .phases-section {
+    max-width: 1400px;
+    margin: 28px auto;
+    padding: 0 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .phase-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .phase-card:hover { border-color: var(--clr-border-hover); }
+  .phase-card.is-current {
+    border-color: rgba(255,255,255,.18);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 4px 20px rgba(0,0,0,.2);
+  }
+  .phase-card.is-completed { opacity: .65; }
+  .phase-card.is-completed:hover { opacity: .85; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+  }
+  .phase-header:hover { background: var(--clr-surface-hover); }
+  .phase-header:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: -2px; }
+
+  .phase-indicator {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .phase-card.is-completed .phase-indicator::after {
+    content: '\2713';
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: #10b981;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    border: 2px solid var(--clr-surface);
+  }
+
+  .phase-header-info { flex: 1; min-width: 0; }
+  .phase-header-info .phase-num {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .8px; opacity: .5;
+  }
+  .phase-header-info h2 {
+    font-size: 17px; font-weight: 700; letter-spacing: -.2px; margin-top: 1px;
+  }
+  .phase-header-info .phase-objective {
+    font-size: 13px; color: var(--clr-text-muted); margin-top: 1px;
+  }
+
+  .phase-meta { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .phase-meta-item { text-align: right; }
+  .phase-meta-item .meta-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .8px;
+    color: var(--clr-text-dim); font-weight: 600;
+  }
+  .phase-meta-item .meta-value { font-size: 14px; font-weight: 600; margin-top: 1px; }
+
+  .phase-set-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--clr-border);
+    background: transparent;
+    color: var(--clr-text-dim);
+    font-size: 11px; font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .phase-set-btn:hover { background: var(--clr-surface-hover); color: var(--clr-text); border-color: var(--clr-border-hover); }
+  .phase-card.is-current .phase-set-btn { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.2); }
+
+  .phase-toggle {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  .phase-toggle svg {
+    width: 16px; height: 16px;
+    color: var(--clr-text-muted);
+    transition: transform .3s var(--ease);
+  }
+  .phase-card.expanded .phase-toggle svg { transform: rotate(180deg); }
+
+  .phase-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s var(--ease);
+  }
+  .phase-card.expanded .phase-body { max-height: 2000px; }
+
+  .phase-body-inner {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--clr-border);
+    padding-top: 24px;
+  }
+
+  .phase-note {
+    padding: 10px 14px;
+    background: rgba(255,255,255,.04);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--clr-text-muted);
+    margin-bottom: 20px;
+    border-left: 3px solid;
+    line-height: 1.5;
+  }
+
+  .phase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .phase-col h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--clr-text-dim);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Tasks */
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px;
+    background: rgba(255,255,255,.025);
+    border-radius: var(--radius-sm);
+    font-size: 13px; line-height: 1.5;
+    transition: var(--transition);
+    cursor: default;
+  }
+  .task-item:hover { background: rgba(255,255,255,.055); }
+  .task-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* Roles */
+  .role-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .role-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--clr-border);
+    background: rgba(255,255,255,.025);
+    cursor: default;
+    transition: var(--transition);
+  }
+  .role-tag:hover { background: rgba(255,255,255,.06); }
+  .role-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Deliverables */
+  .deliverable-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .deliverable-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; line-height: 1.5;
+    padding: 7px 11px;
+    background: rgba(255,255,255,.025);
+    border-radius: var(--radius-sm);
+  }
+  .deliverable-check { flex-shrink: 0; margin-top: 1px; font-size: 13px; }
+
+  /* Dependencies */
+  .dep-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .dep-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; color: var(--clr-text-muted); line-height: 1.5;
+  }
+  .dep-arrow { color: var(--clr-text-dim); flex-shrink: 0; font-size: 12px; margin-top: 3px; }
+
+  /* Duration table */
+  .duration-table {
+    width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px;
+  }
+  .duration-table th {
+    text-align: left; padding: 6px 10px;
+    font-weight: 600; color: var(--clr-text-dim);
+    font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .duration-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .duration-table tr:last-child td { border-bottom: none; }
+  .duration-table tr.is-active td { color: var(--clr-accent); font-weight: 600; }
+
+  /* Exit criteria */
+  .exit-criteria {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--clr-text-muted);
+    background: rgba(255,255,255,.02);
+    line-height: 1.5;
+  }
+
+  /* ── Tooltip ──────────────────────────────────────── */
+  .tooltip {
+    position: fixed;
+    background: #2d3142;
+    color: var(--clr-text);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    max-width: 280px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    line-height: 1.5;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .tooltip.visible { opacity: 1; }
+
+  /* ── Footer ───────────────────────────────────────── */
+  .footer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--clr-text-dim);
+  }
+  .footer a { color: var(--clr-text-muted); text-decoration: none; }
+  .footer a:hover { color: var(--clr-text); }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .header { padding: 16px 24px; }
+    .overview-section, .phases-section, .info-row, .progress-section, .footer { padding-left: 24px; padding-right: 24px; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .phase-meta { gap: 12px; }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+    .header-controls { justify-content: flex-start; }
+    .client-input { width: 140px; }
+    .overview-bar { flex-direction: column; }
+    .overview-segment { border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); padding: 12px 14px; }
+    .overview-segment:last-child { border-bottom: none; }
+    .overview-segment:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+    .overview-segment:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    .overview-segment.is-current::after {
+      bottom: auto; top: 0; left: 0; right: auto;
+      width: 3px; height: 100%;
+      border-radius: 3px 0 0 3px;
+    }
+    .here-marker {
+      top: 50%; left: auto; right: 12px;
+      transform: translateY(-50%);
+    }
+    .here-marker::after { display: none; }
+    .phase-header { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+    .phase-meta { width: 100%; justify-content: flex-start; gap: 16px; }
+    .phase-body-inner { padding: 16px; padding-top: 16px; }
+    .header { padding: 14px 16px; }
+    .overview-section, .phases-section, .info-row, .progress-section, .footer { padding-left: 16px; padding-right: 16px; }
+    .header-title { font-size: 16px; }
+    .progress-row { gap: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .phase-meta-item:last-child { display: none; }
+    .phase-set-btn { display: none; }
+    .client-input { width: 120px; }
+  }
+
+  /* ── Print ────────────────────────────────────────── */
+  @media print {
+    body { background: #fff; color: #1a1a1a; }
+    .header { position: static; background: #fff; border-bottom: 2px solid #ddd; backdrop-filter: none; }
+    .header-controls { display: none; }
+    .phase-card { break-inside: avoid; border: 1px solid #ddd; background: #fff; }
+    .phase-card.expanded .phase-body { max-height: none; }
+    .phase-card.is-completed { opacity: 1; }
+    .phase-body { max-height: none !important; overflow: visible !important; }
+    .overview-segment { background: #f5f5f5 !important; }
+    .tooltip, .footer { display: none; }
+    .progress-track { border-color: #ddd; background: #eee; }
+    .task-item, .deliverable-item, .role-tag { background: #f8f8f8; }
+    .exit-criteria { background: #f8f8f8; }
+  }
+
+  /* ── Animations ───────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .phase-card {
+    animation: fadeUp .35s var(--ease) both;
+  }
+  .phase-card:nth-child(1) { animation-delay: 0s; }
+  .phase-card:nth-child(2) { animation-delay: .04s; }
+  .phase-card:nth-child(3) { animation-delay: .08s; }
+  .phase-card:nth-child(4) { animation-delay: .12s; }
+  .phase-card:nth-child(5) { animation-delay: .16s; }
+</style>
+</head>
+<body>
+
+<div class="tooltip" id="tooltip"></div>
+
+<!-- ── Header ───────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo-mark" aria-hidden="true">H</div>
+      <div class="header-title">Website Project Timeline <span>— Harbinger</span></div>
+    </div>
+    <div class="header-controls">
+      <input type="text" class="client-input" id="clientName" placeholder="Client / Project name" aria-label="Client project name" spellcheck="false">
+      <div class="select-wrap">
+        <select id="siteType" aria-label="Website type">
+          <option value="template">Template (8–12 wks)</option>
+          <option value="semi" selected>Semi-Custom (12–16 wks)</option>
+          <option value="custom">Fully Custom (16+ wks)</option>
+        </select>
+      </div>
+      <button class="btn" id="expandAllBtn" aria-label="Expand all phases">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span>Expand All</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Progress ─────────────────────────────────────── -->
+<section class="progress-section">
+  <div class="progress-row">
+    <div class="progress-label" id="progressLabel">Project Progress</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text"><strong id="progressPct">0%</strong> &mdash; <span id="totalDuration">12–16 weeks</span></div>
+    <div class="client-name-display" id="clientDisplay"></div>
+  </div>
+</section>
+
+<!-- ── Overview Bar ─────────────────────────────────── -->
+<section class="overview-section">
+  <div class="overview-bar" id="overviewBar"></div>
+</section>
+
+<div class="info-row">
+  <div class="info-text"><strong id="overviewTypeLabel">Semi-Custom</strong> &mdash; <span id="totalDuration2">12–16 weeks total</span></div>
+  <div class="info-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    Click a phase card's pin button to set "You Are Here"
+  </div>
+</div>
+
+<!-- ── Phase Cards ──────────────────────────────────── -->
+<section class="phases-section" id="phasesSection"></section>
+
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer">
+  <div>Harbinger Marketing &mdash; Website Project Workflow</div>
+  <div>Confidence comes from repetition, not reading.</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const PHASES = [
+  {
+    id: 1,
+    name: "Design & Planning",
+    objective: "Lock direction before build begins",
+    color: "var(--clr-phase1)", bg: "var(--clr-phase1-bg)",
+    durations: { template: "1\u20132 weeks", semi: "2\u20133 weeks", custom: "3\u20134 weeks" },
+    flex: { template: 1.5, semi: 2.5, custom: 3.5 },
+    primaryContact: "Creative Director",
+    tasks: [
+      { text: "Internal review of homepage design (Figma or developed)", tip: "MD leads review of homepage mockups before presenting to partner." },
+      { text: "Review Website Plan & Sitemap", tip: "The Website Plan is the single source of truth for page structure, content requirements, design specs, and development expectations." },
+      { text: "SEO keyword research & approval", tip: "Keyword strategy informs both content creation and campaign strategy." },
+      { text: "Partner presentation & homepage sign-off", tip: "Walk partner through the Website Plan to ensure full comprehension before build begins." },
+      { text: "Secondary page Figma designs (fully custom only)", tip: "Required for fully custom projects before development can proceed." },
+      { text: "Campaign strategy initiation", tip: "Campaign strategy begins once SEO keywords are approved by partner." }
+    ],
+    responsible: [
+      { role: "Marketing Director", desc: "Leads internal review and partner walkthrough", color: "#6366f1" },
+      { role: "Creative Director", desc: "Oversees design direction and homepage quality", color: "#a78bfa" },
+      { role: "SEO Team", desc: "Keyword research and strategy development", color: "#34d399" },
+      { role: "Client / Partner", desc: "Approvals and feedback on design direction", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Homepage design approval",
+      "Website Plan & Sitemap sign-off",
+      "SEO keyword approval",
+      "Secondary page designs (custom only)"
+    ],
+    dependencies: [
+      "Homepage approval speed from partner",
+      "Sitemap clarity and scope alignment",
+      "Customization level determines timeline length"
+    ],
+    exitCriteria: "Design direction and site structure are finalized with no open questions that would affect build."
+  },
+  {
+    id: 2,
+    name: "Development & Content Generation",
+    objective: "Build site foundation while preparing content for upload",
+    color: "var(--clr-phase2)", bg: "var(--clr-phase2-bg)",
+    durations: { template: "2\u20133 weeks", semi: "2\u20134 weeks", custom: "4\u20136 weeks" },
+    flex: { template: 2.5, semi: 3, custom: 5 },
+    primaryContact: "Project Manager",
+    tasks: [
+      { text: "Secondary pages developed in Webflow", tip: "Development team builds out all pages based on the approved plan and sitemap." },
+      { text: "Content Document created & populated", tip: "Includes SEO-informed copy, icons, media (post-photoshoot), and partner-provided materials." },
+      { text: "MC provides content doc & SEO keyword mapping to content team", tip: "Marketing Coordinator hands off the organized content brief to the writing team." },
+      { text: "Copywriting with SEO integration", tip: "Copy is written with keyword strategy baked in from the start." },
+      { text: "Internal content review by MD / Coordinator", tip: "Review for messaging accuracy and brand alignment before handoff." },
+      { text: "SEO team reviews copy", tip: "SEO reviews copy only \u2014 separate from the full site audit later." }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Page builds and technical development work", color: "#3b82f6" },
+      { role: "Marketing Coordinator", desc: "Content document management and organization", color: "#f472b6" },
+      { role: "Marketing Director", desc: "Content review and messaging oversight", color: "#6366f1" },
+      { role: "SEO Team", desc: "Copy review for keyword optimization", color: "#34d399" },
+      { role: "Client / Partner", desc: "Provides brand assets and source materials", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Developed secondary pages",
+      "Completed Content Document",
+      "SEO-reviewed copy",
+      "All media & assets collected"
+    ],
+    dependencies: [
+      "Phase 1 approvals must be complete",
+      "Content volume and complexity",
+      "Media availability & photoshoot timing",
+      "Partner asset delivery speed"
+    ],
+    exitCriteria: "All pages developed and Content Document ready for dev team upload.",
+    note: "Page development and content generation occur concurrently, not sequentially \u2014 this is a parallel workflow."
+  },
+  {
+    id: 3,
+    name: "QA & Content Upload",
+    objective: "Ensure technical stability and content accuracy",
+    color: "var(--clr-phase3)", bg: "var(--clr-phase3-bg)",
+    durations: { template: "2\u20133 days", semi: "~1 week", custom: "1\u20132 weeks" },
+    flex: { template: 0.5, semi: 1, custom: 1.5 },
+    primaryContact: "Project Manager",
+    tasks: [
+      { text: "Development team conducts full technical QA", tip: "QA across browsers, devices, and all interactive functionality." },
+      { text: "MC formally hands off Content Document to PM", tip: "Official handoff marks that content is reviewed and ready for upload." },
+      { text: "Dev team uploads approved content to site", tip: "All copy, media, icons, and assets populated onto live Webflow pages." }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Technical testing and content upload to Webflow", color: "#3b82f6" },
+      { role: "Marketing Coordinator", desc: "Content Document handoff to PM", color: "#f472b6" },
+      { role: "Project Manager", desc: "Coordinates handoff between marketing and dev", color: "#fb923c" }
+    ],
+    deliverables: [
+      "Technically tested website",
+      "All content uploaded to pages",
+      "Site stable and ready for review"
+    ],
+    dependencies: [
+      "Content Document completeness at handoff",
+      "Technical build complexity and bug count",
+      "Page volume for content population"
+    ],
+    exitCriteria: "The site is technically stable and content-complete, ready for audit.",
+    note: "If the Content Document is incomplete when pages are done, teams proceed with audits while retroactively populating content."
+  },
+  {
+    id: 4,
+    name: "Internal & Partner Audits",
+    objective: "Review for accuracy, clarity, completeness, and launch readiness",
+    color: "var(--clr-phase4)", bg: "var(--clr-phase4-bg)",
+    durations: { template: "4\u20135 weeks", semi: "3\u20134 weeks", custom: "2\u20134 weeks" },
+    flex: { template: 4.5, semi: 3.5, custom: 3 },
+    primaryContact: "Marketing Director",
+    tasks: [
+      { text: "Internal audits by MD and Marketing Coordinator", tip: "Full site review for accuracy, messaging, and brand alignment." },
+      { text: "Internal revision rounds completed", tip: "Iterative fixes based on internal review findings." },
+      { text: "Partner reviews website for feedback", tip: "Client gets staging access to review the full site." },
+      { text: "Partner revision rounds completed", tip: "Dev team implements client-requested changes within scope." },
+      { text: "SEO team reviews site optimization", tip: "Separate SEO audit running concurrently with partner review." }
+    ],
+    responsible: [
+      { role: "Marketing Director", desc: "Leads internal audit and manages partner feedback", color: "#6366f1" },
+      { role: "Marketing Coordinator", desc: "Supports internal audit and tracks revisions", color: "#f472b6" },
+      { role: "SEO Team", desc: "Optimization review and recommendations", color: "#34d399" },
+      { role: "Development Team", desc: "Implements all revision rounds", color: "#3b82f6" },
+      { role: "Client / Partner", desc: "Reviews site and provides final approval", color: "#f59e0b" }
+    ],
+    deliverables: [
+      "Internal audit completed",
+      "All revision rounds resolved",
+      "Partner approval secured",
+      "SEO audit completed"
+    ],
+    dependencies: [
+      "Number of internal and partner revision rounds",
+      "Partner responsiveness and availability",
+      "Scope discipline \u2014 this is for accuracy, not new scope"
+    ],
+    exitCriteria: "Site approved for launch \u2014 accuracy, clarity, and completeness confirmed by all parties."
+  },
+  {
+    id: 5,
+    name: "Launch",
+    objective: "Launch intentionally and cleanly",
+    color: "var(--clr-phase5)", bg: "var(--clr-phase5-bg)",
+    durations: { template: "~1 week", semi: "~1 week", custom: "~1 week" },
+    flex: { template: 1, semi: 1, custom: 1 },
+    primaryContact: "PM & Dev Team",
+    tasks: [
+      { text: "Final pre-launch technical checks", tip: "DNS configuration, SSL, redirects, analytics, and deployment prep." },
+      { text: "Website goes live", tip: "Site is deployed to production and publicly accessible." },
+      { text: "SEO post-launch: schema markup", tip: "Structured data added for improved search engine visibility." },
+      { text: "SEO post-launch: image alt tags", tip: "All images receive descriptive alt tags for accessibility and SEO." },
+      { text: "SEO post-launch: final optimizations", tip: "Last SEO-related tweaks based on live site performance review." }
+    ],
+    responsible: [
+      { role: "Development Team", desc: "Deployment, DNS, and technical launch prep", color: "#3b82f6" },
+      { role: "Project Manager", desc: "Launch day coordination and checklist", color: "#fb923c" },
+      { role: "SEO Team", desc: "Post-launch optimization and schema markup", color: "#34d399" }
+    ],
+    deliverables: [
+      "Live production website",
+      "Schema markup implemented",
+      "Image alt tags completed",
+      "Final SEO optimizations applied"
+    ],
+    dependencies: [
+      "Final written approval from partner",
+      "All technical dependencies resolved",
+      "SEO asset availability"
+    ],
+    exitCriteria: "Website is live, indexed, and fully optimized."
+  }
+];
+
+const TOTALS = { template: "8\u201312 weeks", semi: "12\u201316 weeks", custom: "16+ weeks" };
+const TYPE_LABELS = { template: "Template", semi: "Semi-Custom", custom: "Fully Custom" };
+const STORAGE_KEY = "harbinger-timeline-state";
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let state = loadState();
+
+function defaultState() {
+  return { siteType: "semi", currentPhase: -1, clientName: "", expandedPhases: {} };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { return { ...defaultState(), ...JSON.parse(raw) }; }
+  } catch (e) { /* ignore */ }
+  return defaultState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function render() {
+  renderOverview();
+  renderPhases();
+  renderProgress();
+
+  document.getElementById("totalDuration").textContent = TOTALS[state.siteType];
+  document.getElementById("totalDuration2").textContent = TOTALS[state.siteType] + " total";
+  document.getElementById("overviewTypeLabel").textContent = TYPE_LABELS[state.siteType];
+  document.getElementById("siteType").value = state.siteType;
+  document.getElementById("clientName").value = state.clientName;
+
+  const display = document.getElementById("clientDisplay");
+  display.textContent = state.clientName ? state.clientName : "";
+}
+
+function renderProgress() {
+  const pct = state.currentPhase < 0 ? 0 : Math.round(((state.currentPhase + 1) / PHASES.length) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressPct").textContent = pct + "%";
+
+  const label = document.getElementById("progressLabel");
+  if (state.currentPhase >= 0) {
+    label.textContent = "Currently in Phase " + PHASES[state.currentPhase].id + ": " + PHASES[state.currentPhase].name;
+  } else {
+    label.textContent = "Project Progress \u2014 No phase selected";
+  }
+}
+
+function renderOverview() {
+  const bar = document.getElementById("overviewBar");
+  bar.innerHTML = "";
+
+  PHASES.forEach((p, i) => {
+    const seg = document.createElement("div");
+    const isCurrent = i === state.currentPhase;
+    const isCompleted = state.currentPhase >= 0 && i < state.currentPhase;
+    let cls = "overview-segment";
+    if (isCurrent) cls += " is-current";
+    if (isCompleted) cls += " completed-segment";
+    seg.className = cls;
+    seg.style.cssText = "--flex:" + p.flex[state.siteType] + ";background:" + p.bg + ";";
+
+    seg.innerHTML =
+      '<div class="here-marker">You Are Here</div>' +
+      '<div class="seg-phase" style="color:' + p.color + '">Phase ' + p.id + '</div>' +
+      '<div class="seg-name">' + p.name + '</div>' +
+      '<div class="seg-duration">' + p.durations[state.siteType] + '</div>';
+
+    seg.addEventListener("click", function() { scrollToPhase(i); });
+    bar.appendChild(seg);
+  });
+}
+
+function renderPhases() {
+  const section = document.getElementById("phasesSection");
+  section.innerHTML = "";
+
+  PHASES.forEach(function(p, i) {
+    const isCurrent = i === state.currentPhase;
+    const isCompleted = state.currentPhase >= 0 && i < state.currentPhase;
+    const isExpanded = !!state.expandedPhases[i];
+
+    const card = document.createElement("div");
+    let cls = "phase-card";
+    if (isCurrent) cls += " is-current";
+    if (isCompleted) cls += " is-completed";
+    if (isExpanded) cls += " expanded";
+    card.className = cls;
+    card.id = "phase-" + i;
+
+    const pinLabel = isCurrent ? "\u{1F4CD} Current" : "\u{1F4CC} Set";
+
+    card.innerHTML =
+      '<div class="phase-header" tabindex="0" role="button" aria-expanded="' + isExpanded + '">' +
+        '<div class="phase-indicator" style="background:' + p.bg + ';color:' + p.color + '">' + p.id + '</div>' +
+        '<div class="phase-header-info">' +
+          '<div class="phase-num">Phase ' + String(p.id).padStart(2, "0") + '</div>' +
+          '<h2>' + p.name + '</h2>' +
+          '<div class="phase-objective">' + p.objective + '</div>' +
+        '</div>' +
+        '<div class="phase-meta">' +
+          '<div class="phase-meta-item">' +
+            '<div class="meta-label">Duration</div>' +
+            '<div class="meta-value">' + p.durations[state.siteType] + '</div>' +
+          '</div>' +
+          '<div class="phase-meta-item">' +
+            '<div class="meta-label">Lead</div>' +
+            '<div class="meta-value" style="font-size:12px;max-width:140px">' + p.primaryContact + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<button class="phase-set-btn" data-phase="' + i + '" title="Set as current phase">' + pinLabel + '</button>' +
+        '<div class="phase-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>' +
+      '</div>' +
+      '<div class="phase-body"><div class="phase-body-inner">' +
+        (p.note ? '<div class="phase-note" style="border-left-color:' + p.color + '">' + p.note + '</div>' : '') +
+        '<div class="phase-grid">' +
+          '<div class="phase-col">' +
+            '<h3>Key Tasks</h3>' +
+            '<ul class="task-list">' + p.tasks.map(function(t) {
+              return '<li class="task-item" data-tip="' + escHtml(t.tip) + '"><span class="task-dot" style="background:' + p.color + '"></span><span>' + t.text + '</span></li>';
+            }).join("") + '</ul>' +
+            '<h3 style="margin-top:18px">Dependencies & Factors</h3>' +
+            '<ul class="dep-list">' + p.dependencies.map(function(d) {
+              return '<li class="dep-item"><span class="dep-arrow">\u2192</span>' + d + '</li>';
+            }).join("") + '</ul>' +
+          '</div>' +
+          '<div class="phase-col">' +
+            '<h3>Responsible Parties</h3>' +
+            '<div class="role-tags">' + p.responsible.map(function(r) {
+              return '<span class="role-tag" data-tip="' + escHtml(r.desc) + '"><span class="role-dot" style="background:' + r.color + '"></span>' + r.role + '</span>';
+            }).join("") + '</div>' +
+            '<h3 style="margin-top:18px">Client-Facing Deliverables</h3>' +
+            '<ul class="deliverable-list">' + p.deliverables.map(function(d) {
+              return '<li class="deliverable-item"><span class="deliverable-check" style="color:' + p.color + '">\u2713</span>' + d + '</li>';
+            }).join("") + '</ul>' +
+            '<h3 style="margin-top:18px">Duration by Site Type</h3>' +
+            '<table class="duration-table"><thead><tr><th>Type</th><th>Duration</th></tr></thead><tbody>' +
+              '<tr class="' + (state.siteType === "template" ? "is-active" : "") + '"><td>Template</td><td>' + p.durations.template + '</td></tr>' +
+              '<tr class="' + (state.siteType === "semi" ? "is-active" : "") + '"><td>Semi-Custom</td><td>' + p.durations.semi + '</td></tr>' +
+              '<tr class="' + (state.siteType === "custom" ? "is-active" : "") + '"><td>Fully Custom</td><td>' + p.durations.custom + '</td></tr>' +
+            '</tbody></table>' +
+          '</div>' +
+        '</div>' +
+        '<div class="exit-criteria" style="border-left-color:' + p.color + '"><strong>Exit Criteria:</strong> ' + p.exitCriteria + '</div>' +
+      '</div></div>';
+
+    section.appendChild(card);
+  });
+
+  attachCardListeners();
+  attachTooltips();
+}
+
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// ═══════════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════════
+function attachCardListeners() {
+  // Phase header click -> toggle expand
+  document.querySelectorAll(".phase-header").forEach(function(header, i) {
+    header.addEventListener("click", function(e) {
+      // Don't toggle if clicking the pin button
+      if (e.target.closest(".phase-set-btn")) return;
+      togglePhase(i);
+    });
+    header.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        togglePhase(i);
+      }
+    });
+  });
+
+  // Pin buttons
+  document.querySelectorAll(".phase-set-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var idx = parseInt(btn.dataset.phase);
+      if (state.currentPhase === idx) {
+        state.currentPhase = -1;
+      } else {
+        state.currentPhase = idx;
+      }
+      saveState();
+      render();
+    });
+  });
+}
+
+function togglePhase(idx) {
+  if (state.expandedPhases[idx]) {
+    delete state.expandedPhases[idx];
+  } else {
+    state.expandedPhases[idx] = true;
+  }
+  saveState();
+
+  var card = document.getElementById("phase-" + idx);
+  card.classList.toggle("expanded");
+  var header = card.querySelector(".phase-header");
+  header.setAttribute("aria-expanded", card.classList.contains("expanded"));
+}
+
+var allExpanded = false;
+document.getElementById("expandAllBtn").addEventListener("click", function() {
+  allExpanded = !allExpanded;
+  var btn = document.getElementById("expandAllBtn");
+  var label = btn.querySelector("span");
+
+  if (allExpanded) {
+    label.textContent = "Collapse All";
+    btn.querySelector("svg").innerHTML = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>';
+    PHASES.forEach(function(_, i) { state.expandedPhases[i] = true; });
+  } else {
+    label.textContent = "Expand All";
+    btn.querySelector("svg").innerHTML = '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+    state.expandedPhases = {};
+  }
+
+  saveState();
+  document.querySelectorAll(".phase-card").forEach(function(card) {
+    card.classList.toggle("expanded", allExpanded);
+    card.querySelector(".phase-header").setAttribute("aria-expanded", allExpanded);
+  });
+});
+
+document.getElementById("siteType").addEventListener("change", function(e) {
+  state.siteType = e.target.value;
+  saveState();
+  render();
+});
+
+document.getElementById("clientName").addEventListener("input", function(e) {
+  state.clientName = e.target.value;
+  saveState();
+  document.getElementById("clientDisplay").textContent = state.clientName;
+});
+
+function scrollToPhase(idx) {
+  var el = document.getElementById("phase-" + idx);
+  if (!el) return;
+  var headerHeight = document.querySelector(".header").offsetHeight;
+  var top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+  window.scrollTo({ top: top, behavior: "smooth" });
+  // Brief highlight pulse
+  el.style.boxShadow = "0 0 0 2px " + PHASES[idx].color;
+  setTimeout(function() { el.style.boxShadow = ""; }, 1200);
+}
+
+// ═══════════════════════════════════════════════════════
+// TOOLTIPS
+// ═══════════════════════════════════════════════════════
+var tipEl = document.getElementById("tooltip");
+var tipActive = false;
+
+function attachTooltips() {
+  document.querySelectorAll("[data-tip]").forEach(function(el) {
+    el.addEventListener("mouseenter", function(e) {
+      tipEl.textContent = el.dataset.tip;
+      tipEl.classList.add("visible");
+      tipActive = true;
+      positionTip(e);
+    });
+    el.addEventListener("mousemove", positionTip);
+    el.addEventListener("mouseleave", hideTip);
+    // Touch support
+    el.addEventListener("touchstart", function(e) {
+      if (tipActive && tipEl.textContent === el.dataset.tip) {
+        hideTip(); return;
+      }
+      tipEl.textContent = el.dataset.tip;
+      tipEl.classList.add("visible");
+      tipActive = true;
+      var touch = e.touches[0];
+      positionTip({ clientX: touch.clientX, clientY: touch.clientY });
+    }, { passive: true });
+  });
+}
+
+function positionTip(e) {
+  var x = e.clientX + 14;
+  var y = e.clientY + 14;
+  if (x + 300 > window.innerWidth) x = e.clientX - 300;
+  if (y + 60 > window.innerHeight) y = e.clientY - 60;
+  if (x < 8) x = 8;
+  if (y < 8) y = 8;
+  tipEl.style.left = x + "px";
+  tipEl.style.top = y + "px";
+}
+
+function hideTip() {
+  tipEl.classList.remove("visible");
+  tipActive = false;
+}
+
+// Close tooltip on scroll (mobile)
+document.addEventListener("scroll", hideTip, { passive: true });
+
+// ═══════════════════════════════════════════════════════
+// KEYBOARD NAV
+// ═══════════════════════════════════════════════════════
+document.addEventListener("keydown", function(e) {
+  // Escape closes tooltips
+  if (e.key === "Escape") { hideTip(); }
+});
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
