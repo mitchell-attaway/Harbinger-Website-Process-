@@ -635,6 +635,338 @@
   .phase-card:nth-child(3) { animation-delay: .08s; }
   .phase-card:nth-child(4) { animation-delay: .12s; }
   .phase-card:nth-child(5) { animation-delay: .16s; }
+
+  /* ── Tab Bar ────────────────────────────────────────── */
+  .tab-bar {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    color: var(--clr-text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font);
+    white-space: nowrap;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .tab:hover { color: var(--clr-text-muted); background: rgba(255,255,255,.04); }
+  .tab.active {
+    color: var(--clr-text);
+    background: var(--clr-surface);
+    border-color: var(--clr-border);
+  }
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 2px;
+    background: var(--clr-accent);
+  }
+  .tab-icon {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    opacity: .7;
+  }
+  .tab .tab-close {
+    width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: var(--clr-text-dim);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 2px;
+    transition: var(--transition);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .tab .tab-close:hover { background: rgba(255,255,255,.1); color: var(--clr-text); }
+  .tab-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--clr-border);
+    background: transparent;
+    color: var(--clr-text-dim);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+    font-family: var(--font);
+  }
+  .tab-add:hover { border-color: var(--clr-accent); color: var(--clr-accent); background: rgba(99,102,241,.08); }
+
+  /* ── Date Input ─────────────────────────────────────── */
+  .date-input {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font);
+    transition: var(--transition);
+    color-scheme: dark;
+  }
+  .date-input:hover { border-color: var(--clr-border-hover); }
+  .date-input:focus { outline: 2px solid var(--clr-accent); outline-offset: 2px; border-color: transparent; }
+
+  /* ── Roll-up / Portfolio View ───────────────────────── */
+  .rollup-section {
+    max-width: 1400px;
+    margin: 28px auto;
+    padding: 0 40px 80px;
+  }
+  .rollup-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rollup-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+  .rollup-header .rollup-count {
+    font-size: 13px;
+    color: var(--clr-text-dim);
+    font-weight: 500;
+  }
+  .rollup-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rollup-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    transition: var(--transition);
+    cursor: pointer;
+    animation: fadeUp .35s var(--ease) both;
+  }
+  .rollup-card:hover { border-color: var(--clr-border-hover); }
+  .rollup-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .rollup-client {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+  }
+  .rollup-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .rollup-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--clr-border);
+    background: rgba(255,255,255,.03);
+    color: var(--clr-text-muted);
+  }
+  .rollup-date {
+    font-size: 12px;
+    color: var(--clr-text-dim);
+  }
+  .rollup-week-info {
+    font-size: 12px;
+    color: var(--clr-text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Roll-up phase timeline bar */
+  .rollup-timeline {
+    position: relative;
+    margin: 14px 0 12px;
+  }
+  .rollup-timeline-bar {
+    display: flex;
+    height: 32px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--clr-border);
+  }
+  .rollup-timeline-seg {
+    flex: var(--flex);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    position: relative;
+    border-right: 1px solid rgba(255,255,255,.08);
+    transition: var(--transition);
+  }
+  .rollup-timeline-seg:last-child { border-right: none; }
+  .rollup-timeline-seg.is-completed {
+    opacity: .5;
+  }
+  .rollup-timeline-seg.is-current {
+    box-shadow: inset 0 -3px 0 0 #fff;
+  }
+  .rollup-timeline-seg .seg-label {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: .8;
+  }
+
+  /* Markers row below timeline */
+  .rollup-markers {
+    display: flex;
+    height: 28px;
+    position: relative;
+    margin-top: 4px;
+  }
+  .rollup-marker-slot {
+    flex: var(--flex);
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .rollup-marker {
+    position: absolute;
+    top: 0;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .rollup-marker.actual {
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .rollup-marker.expected {
+    background: transparent;
+    color: var(--clr-text-dim);
+    border: 1px dashed var(--clr-text-dim);
+  }
+
+  /* Status badges */
+  .rollup-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rollup-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .rollup-status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .rollup-status.on-track { background: rgba(16,185,129,.12); color: #34d399; }
+  .rollup-status.on-track .rollup-status-dot { background: #10b981; }
+  .rollup-status.ahead { background: rgba(59,130,246,.12); color: #60a5fa; }
+  .rollup-status.ahead .rollup-status-dot { background: #3b82f6; }
+  .rollup-status.behind { background: rgba(245,158,11,.12); color: #fbbf24; }
+  .rollup-status.behind .rollup-status-dot { background: #f59e0b; }
+  .rollup-status.behind-critical { background: rgba(239,68,68,.12); color: #f87171; }
+  .rollup-status.behind-critical .rollup-status-dot { background: #ef4444; }
+  .rollup-status.not-started { background: rgba(255,255,255,.05); color: var(--clr-text-dim); }
+  .rollup-status.not-started .rollup-status-dot { background: var(--clr-text-dim); }
+
+  .rollup-phase-label {
+    font-size: 12px;
+    color: var(--clr-text-muted);
+  }
+
+  .rollup-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--clr-text-dim);
+  }
+  .rollup-empty-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    opacity: .4;
+  }
+  .rollup-empty h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    margin-bottom: 6px;
+  }
+  .rollup-empty p {
+    font-size: 13px;
+  }
+
+  /* Hide project-specific sections when rollup active */
+  .view-rollup .progress-section,
+  .view-rollup .overview-section,
+  .view-rollup .info-row,
+  .view-rollup .phases-section { display: none; }
+  .view-project .rollup-section { display: none; }
+
+  /* ── Responsive additions ───────────────────────────── */
+  @media (max-width: 1024px) {
+    .rollup-section { padding-left: 24px; padding-right: 24px; }
+  }
+  @media (max-width: 768px) {
+    .tab-bar { margin-top: 10px; gap: 2px; }
+    .tab { padding: 6px 10px; font-size: 12px; }
+    .rollup-section { padding-left: 16px; padding-right: 16px; }
+    .rollup-card { padding: 16px; }
+    .rollup-client { font-size: 15px; }
+    .rollup-timeline-bar { height: 26px; }
+    .rollup-timeline-seg .seg-label { font-size: 9px; }
+  }
+  @media (max-width: 480px) {
+    .date-input { width: 130px; }
+  }
 </style>
 </head>
 <body>
@@ -657,12 +989,14 @@
           <option value="custom">Fully Custom (16+ wks)</option>
         </select>
       </div>
+      <input type="date" class="date-input" id="startDate" aria-label="Project start date" title="Project start date">
       <button class="btn" id="expandAllBtn" aria-label="Expand all phases">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
         <span>Expand All</span>
       </button>
     </div>
   </div>
+  <div class="tab-bar" id="tabBar"></div>
 </header>
 
 <!-- ── Progress ─────────────────────────────────────── -->
@@ -691,6 +1025,9 @@
 <!-- ── Phase Cards ──────────────────────────────────── -->
 <section class="phases-section" id="phasesSection"></section>
 
+<!-- ── Roll-up / Portfolio Overview ──────────────────── -->
+<section class="rollup-section" id="rollupSection"></section>
+
 <!-- ── Footer ───────────────────────────────────────── -->
 <footer class="footer">
   <div>Harbinger Marketing &mdash; Website Project Workflow</div>
@@ -701,7 +1038,7 @@
 // ═══════════════════════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════════════════════
-const PHASES = [
+var PHASES = [
   {
     id: 1,
     name: "Design & Planning",
@@ -876,105 +1213,275 @@ const PHASES = [
   }
 ];
 
-const TOTALS = { template: "8\u201312 weeks", semi: "12\u201316 weeks", custom: "16+ weeks" };
-const TYPE_LABELS = { template: "Template", semi: "Semi-Custom", custom: "Fully Custom" };
-const STORAGE_KEY = "harbinger-timeline-state";
+var TOTALS = { template: "8\u201312 weeks", semi: "12\u201316 weeks", custom: "16+ weeks" };
+var TYPE_LABELS = { template: "Template", semi: "Semi-Custom", custom: "Fully Custom" };
+var STORAGE_KEY = "harbinger-timeline-v2";
+
+// Cumulative week boundaries per phase (midpoint durations)
+var PHASE_CUMUL = {
+  template: [0, 1.5, 4, 4.4, 8.9, 9.9],
+  semi:     [0, 2.5, 5.5, 6.5, 10, 11],
+  custom:   [0, 3.5, 8.5, 10, 13, 14]
+};
 
 // ═══════════════════════════════════════════════════════
-// STATE
+// STATE  (multi-project)
 // ═══════════════════════════════════════════════════════
-let state = loadState();
+function defaultProject(id) {
+  return { id: id, clientName: "", siteType: "semi", currentPhase: -1, expandedPhases: {}, startDate: "" };
+}
 
 function defaultState() {
-  return { siteType: "semi", currentPhase: -1, clientName: "", expandedPhases: {} };
+  return { activeView: "rollup", nextProjectId: 2, projects: [defaultProject(1)] };
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { return { ...defaultState(), ...JSON.parse(raw) }; }
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (d.projects) {
+        d.projects = d.projects.map(function(p) { return Object.assign(defaultProject(p.id || 1), p); });
+      }
+      return Object.assign(defaultState(), d);
+    }
+    // Migrate from old single-project state
+    var oldRaw = localStorage.getItem("harbinger-timeline-state");
+    if (oldRaw) {
+      var old = JSON.parse(oldRaw);
+      var m = defaultState();
+      m.projects = [{ id: 1, clientName: old.clientName || "", siteType: old.siteType || "semi",
+        currentPhase: old.currentPhase != null ? old.currentPhase : -1,
+        expandedPhases: old.expandedPhases || {}, startDate: "" }];
+      if (old.clientName || old.currentPhase >= 0) m.activeView = 1;
+      return m;
+    }
   } catch (e) { /* ignore */ }
   return defaultState();
 }
 
+var state = loadState();
+
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+function getActiveProject() {
+  if (state.activeView === "rollup") return null;
+  for (var i = 0; i < state.projects.length; i++) {
+    if (state.projects[i].id === state.activeView) return state.projects[i];
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPECTED PHASE CALCULATION
+// ═══════════════════════════════════════════════════════
+function getWeeksElapsed(startDate) {
+  if (!startDate) return -1;
+  var s = new Date(startDate + "T00:00:00");
+  return (new Date() - s) / (7 * 24 * 60 * 60 * 1000);
+}
+
+function getExpectedPhase(startDate, siteType) {
+  var w = getWeeksElapsed(startDate);
+  if (w < 0) return -1;
+  var c = PHASE_CUMUL[siteType];
+  for (var i = 0; i < PHASES.length; i++) {
+    if (w < c[i + 1]) return i;
+  }
+  return PHASES.length - 1;
+}
+
+function getProjectStatus(proj) {
+  if (proj.currentPhase < 0) return { label: "Not Started", cls: "not-started" };
+  if (!proj.startDate) return { label: "In Progress", cls: "not-started" };
+  var exp = getExpectedPhase(proj.startDate, proj.siteType);
+  if (exp < 0) return { label: "In Progress", cls: "not-started" };
+  var diff = proj.currentPhase - exp;
+  if (diff >= 1) return { label: "Ahead of Schedule", cls: "ahead" };
+  if (diff >= 0) return { label: "On Track", cls: "on-track" };
+  if (diff >= -1) return { label: "Slightly Behind", cls: "behind" };
+  return { label: "Behind Schedule", cls: "behind-critical" };
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  var d = new Date(iso + "T00:00:00");
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+}
+
+// ═══════════════════════════════════════════════════════
+// PROJECT MANAGEMENT
+// ═══════════════════════════════════════════════════════
+function addProject() {
+  var id = state.nextProjectId++;
+  state.projects.push(defaultProject(id));
+  state.activeView = id;
+  saveState();
+  render();
+  var el = document.getElementById("clientName");
+  if (el) el.focus();
+}
+
+function removeProject(id) {
+  if (state.projects.length <= 1) return;
+  if (!confirm("Remove this project tab?")) return;
+  state.projects = state.projects.filter(function(p) { return p.id !== id; });
+  if (state.activeView === id) state.activeView = "rollup";
+  saveState();
+  render();
+}
+
+function switchView(view) {
+  state.activeView = view;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ═══════════════════════════════════════════════════════
 // RENDER
 // ═══════════════════════════════════════════════════════
 function render() {
-  renderOverview();
-  renderPhases();
-  renderProgress();
+  var proj = getActiveProject();
+  var isRollup = !proj;
 
-  document.getElementById("totalDuration").textContent = TOTALS[state.siteType];
-  document.getElementById("totalDuration2").textContent = TOTALS[state.siteType] + " total";
-  document.getElementById("overviewTypeLabel").textContent = TYPE_LABELS[state.siteType];
-  document.getElementById("siteType").value = state.siteType;
-  document.getElementById("clientName").value = state.clientName;
+  document.body.className = isRollup ? "view-rollup" : "view-project";
+  document.querySelector(".header-controls").style.display = isRollup ? "none" : "";
 
-  const display = document.getElementById("clientDisplay");
-  display.textContent = state.clientName ? state.clientName : "";
+  renderTabs();
+
+  if (isRollup) {
+    renderRollup();
+  } else {
+    renderProjectView(proj);
+  }
 }
 
-function renderProgress() {
-  const pct = state.currentPhase < 0 ? 0 : Math.round(((state.currentPhase + 1) / PHASES.length) * 100);
+function renderProjectView(proj) {
+  renderOverview(proj);
+  renderPhases(proj);
+  renderProgress(proj);
+
+  document.getElementById("totalDuration").textContent = TOTALS[proj.siteType];
+  document.getElementById("totalDuration2").textContent = TOTALS[proj.siteType] + " total";
+  document.getElementById("overviewTypeLabel").textContent = TYPE_LABELS[proj.siteType];
+  document.getElementById("siteType").value = proj.siteType;
+  document.getElementById("clientName").value = proj.clientName;
+  document.getElementById("startDate").value = proj.startDate || "";
+
+  var display = document.getElementById("clientDisplay");
+  display.textContent = proj.clientName || "";
+}
+
+// ── Tabs ─────────────────────────────────────────────
+function renderTabs() {
+  var bar = document.getElementById("tabBar");
+  bar.innerHTML = "";
+
+  // Portfolio tab
+  var portfolioTab = document.createElement("button");
+  portfolioTab.className = "tab" + (state.activeView === "rollup" ? " active" : "");
+  portfolioTab.innerHTML =
+    '<svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>' +
+    '<rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>' +
+    'Portfolio';
+  portfolioTab.addEventListener("click", function() { switchView("rollup"); });
+  bar.appendChild(portfolioTab);
+
+  // Project tabs
+  state.projects.forEach(function(proj) {
+    var tab = document.createElement("button");
+    tab.className = "tab" + (state.activeView === proj.id ? " active" : "");
+    var name = proj.clientName || "Untitled Project";
+    tab.innerHTML = '<span>' + escHtml(name) + '</span>';
+
+    // Close button
+    var closeBtn = document.createElement("button");
+    closeBtn.className = "tab-close";
+    closeBtn.innerHTML = "&times;";
+    closeBtn.title = "Remove project";
+    closeBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      removeProject(proj.id);
+    });
+    tab.appendChild(closeBtn);
+
+    tab.addEventListener("click", function() { switchView(proj.id); });
+    bar.appendChild(tab);
+  });
+
+  // Add button
+  var addBtn = document.createElement("button");
+  addBtn.className = "tab-add";
+  addBtn.innerHTML = "+";
+  addBtn.title = "Add new project";
+  addBtn.addEventListener("click", addProject);
+  bar.appendChild(addBtn);
+}
+
+// ── Progress ─────────────────────────────────────────
+function renderProgress(proj) {
+  var pct = proj.currentPhase < 0 ? 0 : Math.round(((proj.currentPhase + 1) / PHASES.length) * 100);
   document.getElementById("progressFill").style.width = pct + "%";
   document.getElementById("progressPct").textContent = pct + "%";
 
-  const label = document.getElementById("progressLabel");
-  if (state.currentPhase >= 0) {
-    label.textContent = "Currently in Phase " + PHASES[state.currentPhase].id + ": " + PHASES[state.currentPhase].name;
+  var label = document.getElementById("progressLabel");
+  if (proj.currentPhase >= 0) {
+    label.textContent = "Currently in Phase " + PHASES[proj.currentPhase].id + ": " + PHASES[proj.currentPhase].name;
   } else {
     label.textContent = "Project Progress \u2014 No phase selected";
   }
 }
 
-function renderOverview() {
-  const bar = document.getElementById("overviewBar");
+// ── Overview Bar ─────────────────────────────────────
+function renderOverview(proj) {
+  var bar = document.getElementById("overviewBar");
   bar.innerHTML = "";
 
-  PHASES.forEach((p, i) => {
-    const seg = document.createElement("div");
-    const isCurrent = i === state.currentPhase;
-    const isCompleted = state.currentPhase >= 0 && i < state.currentPhase;
-    let cls = "overview-segment";
+  PHASES.forEach(function(p, i) {
+    var seg = document.createElement("div");
+    var isCurrent = i === proj.currentPhase;
+    var isCompleted = proj.currentPhase >= 0 && i < proj.currentPhase;
+    var cls = "overview-segment";
     if (isCurrent) cls += " is-current";
     if (isCompleted) cls += " completed-segment";
     seg.className = cls;
-    seg.style.cssText = "--flex:" + p.flex[state.siteType] + ";background:" + p.bg + ";";
+    seg.style.cssText = "--flex:" + p.flex[proj.siteType] + ";background:" + p.bg + ";";
 
     seg.innerHTML =
       '<div class="here-marker">You Are Here</div>' +
       '<div class="seg-phase" style="color:' + p.color + '">Phase ' + p.id + '</div>' +
       '<div class="seg-name">' + p.name + '</div>' +
-      '<div class="seg-duration">' + p.durations[state.siteType] + '</div>';
+      '<div class="seg-duration">' + p.durations[proj.siteType] + '</div>';
 
     seg.addEventListener("click", function() { scrollToPhase(i); });
     bar.appendChild(seg);
   });
 }
 
-function renderPhases() {
-  const section = document.getElementById("phasesSection");
+// ── Phase Cards ──────────────────────────────────────
+function renderPhases(proj) {
+  var section = document.getElementById("phasesSection");
   section.innerHTML = "";
 
   PHASES.forEach(function(p, i) {
-    const isCurrent = i === state.currentPhase;
-    const isCompleted = state.currentPhase >= 0 && i < state.currentPhase;
-    const isExpanded = !!state.expandedPhases[i];
+    var isCurrent = i === proj.currentPhase;
+    var isCompleted = proj.currentPhase >= 0 && i < proj.currentPhase;
+    var isExpanded = !!proj.expandedPhases[i];
 
-    const card = document.createElement("div");
-    let cls = "phase-card";
+    var card = document.createElement("div");
+    var cls = "phase-card";
     if (isCurrent) cls += " is-current";
     if (isCompleted) cls += " is-completed";
     if (isExpanded) cls += " expanded";
     card.className = cls;
     card.id = "phase-" + i;
 
-    const pinLabel = isCurrent ? "\u{1F4CD} Current" : "\u{1F4CC} Set";
+    var pinLabel = isCurrent ? "\u{1F4CD} Current" : "\u{1F4CC} Set";
 
     card.innerHTML =
       '<div class="phase-header" tabindex="0" role="button" aria-expanded="' + isExpanded + '">' +
@@ -987,7 +1494,7 @@ function renderPhases() {
         '<div class="phase-meta">' +
           '<div class="phase-meta-item">' +
             '<div class="meta-label">Duration</div>' +
-            '<div class="meta-value">' + p.durations[state.siteType] + '</div>' +
+            '<div class="meta-value">' + p.durations[proj.siteType] + '</div>' +
           '</div>' +
           '<div class="phase-meta-item">' +
             '<div class="meta-label">Lead</div>' +
@@ -1021,9 +1528,9 @@ function renderPhases() {
             }).join("") + '</ul>' +
             '<h3 style="margin-top:18px">Duration by Site Type</h3>' +
             '<table class="duration-table"><thead><tr><th>Type</th><th>Duration</th></tr></thead><tbody>' +
-              '<tr class="' + (state.siteType === "template" ? "is-active" : "") + '"><td>Template</td><td>' + p.durations.template + '</td></tr>' +
-              '<tr class="' + (state.siteType === "semi" ? "is-active" : "") + '"><td>Semi-Custom</td><td>' + p.durations.semi + '</td></tr>' +
-              '<tr class="' + (state.siteType === "custom" ? "is-active" : "") + '"><td>Fully Custom</td><td>' + p.durations.custom + '</td></tr>' +
+              '<tr class="' + (proj.siteType === "template" ? "is-active" : "") + '"><td>Template</td><td>' + p.durations.template + '</td></tr>' +
+              '<tr class="' + (proj.siteType === "semi" ? "is-active" : "") + '"><td>Semi-Custom</td><td>' + p.durations.semi + '</td></tr>' +
+              '<tr class="' + (proj.siteType === "custom" ? "is-active" : "") + '"><td>Fully Custom</td><td>' + p.durations.custom + '</td></tr>' +
             '</tbody></table>' +
           '</div>' +
         '</div>' +
@@ -1037,6 +1544,104 @@ function renderPhases() {
   attachTooltips();
 }
 
+// ── Roll-up / Portfolio View ─────────────────────────
+function renderRollup() {
+  var section = document.getElementById("rollupSection");
+  section.innerHTML = "";
+
+  // Header
+  var header = document.createElement("div");
+  header.className = "rollup-header";
+  var count = state.projects.length;
+  header.innerHTML =
+    '<h2>Portfolio Overview</h2>' +
+    '<span class="rollup-count">' + count + ' active project' + (count !== 1 ? 's' : '') + '</span>';
+  section.appendChild(header);
+
+  if (count === 0) {
+    section.innerHTML +=
+      '<div class="rollup-empty">' +
+        '<div class="rollup-empty-icon">+</div>' +
+        '<h3>No projects yet</h3>' +
+        '<p>Click the + button in the tab bar to add your first project.</p>' +
+      '</div>';
+    return;
+  }
+
+  var grid = document.createElement("div");
+  grid.className = "rollup-grid";
+
+  state.projects.forEach(function(proj, idx) {
+    var card = document.createElement("div");
+    card.className = "rollup-card";
+    card.style.animationDelay = (idx * 0.04) + "s";
+
+    var status = getProjectStatus(proj);
+    var clientName = proj.clientName || "Untitled Project";
+    var weeks = getWeeksElapsed(proj.startDate);
+    var expectedPhase = getExpectedPhase(proj.startDate, proj.siteType);
+
+    // Top row
+    var top = '<div class="rollup-card-top">' +
+      '<span class="rollup-client">' + escHtml(clientName) + '</span>' +
+      '<div class="rollup-meta">' +
+        '<span class="rollup-badge">' + TYPE_LABELS[proj.siteType] + '</span>' +
+        (proj.startDate ? '<span class="rollup-date">Started ' + formatDate(proj.startDate) + '</span>' : '') +
+      '</div></div>';
+
+    // Week info
+    var weekInfo = '';
+    if (proj.startDate && weeks >= 0) {
+      weekInfo = '<div class="rollup-week-info">Week ' + Math.max(1, Math.ceil(weeks)) + ' of ' + TOTALS[proj.siteType] + '</div>';
+    }
+
+    // Timeline bar
+    var timelineHtml = '<div class="rollup-timeline"><div class="rollup-timeline-bar">';
+    PHASES.forEach(function(p, i) {
+      var isCurrent = i === proj.currentPhase;
+      var isCompleted = proj.currentPhase >= 0 && i < proj.currentPhase;
+      var segCls = "rollup-timeline-seg";
+      if (isCurrent) segCls += " is-current";
+      if (isCompleted) segCls += " is-completed";
+      timelineHtml += '<div class="' + segCls + '" style="--flex:' + p.flex[proj.siteType] + ';background:' + p.bg + '">' +
+        '<span class="seg-label" style="color:' + p.color + '">P' + p.id + '</span></div>';
+    });
+    timelineHtml += '</div>';
+
+    // Markers row
+    timelineHtml += '<div class="rollup-markers">';
+    PHASES.forEach(function(p, i) {
+      var markerHtml = '';
+      if (i === proj.currentPhase) {
+        markerHtml += '<span class="rollup-marker actual">Actual</span>';
+      }
+      if (proj.startDate && i === expectedPhase && expectedPhase !== proj.currentPhase) {
+        markerHtml += '<span class="rollup-marker expected">Expected</span>';
+      }
+      timelineHtml += '<div class="rollup-marker-slot" style="--flex:' + p.flex[proj.siteType] + '">' + markerHtml + '</div>';
+    });
+    timelineHtml += '</div></div>';
+
+    // Bottom row
+    var phaseLabel = proj.currentPhase >= 0
+      ? 'Currently: Phase ' + PHASES[proj.currentPhase].id + ' \u2014 ' + PHASES[proj.currentPhase].name
+      : 'No phase selected';
+    var bottom = '<div class="rollup-bottom">' +
+      '<span class="rollup-phase-label">' + phaseLabel + '</span>' +
+      '<span class="rollup-status ' + status.cls + '"><span class="rollup-status-dot"></span>' + status.label + '</span>' +
+      '</div>';
+
+    card.innerHTML = top + weekInfo + timelineHtml + bottom;
+
+    // Click to open project tab
+    card.addEventListener("click", function() { switchView(proj.id); });
+
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+}
+
 function escHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -1045,10 +1650,8 @@ function escHtml(s) {
 // INTERACTIONS
 // ═══════════════════════════════════════════════════════
 function attachCardListeners() {
-  // Phase header click -> toggle expand
   document.querySelectorAll(".phase-header").forEach(function(header, i) {
     header.addEventListener("click", function(e) {
-      // Don't toggle if clicking the pin button
       if (e.target.closest(".phase-set-btn")) return;
       togglePhase(i);
     });
@@ -1060,16 +1663,13 @@ function attachCardListeners() {
     });
   });
 
-  // Pin buttons
   document.querySelectorAll(".phase-set-btn").forEach(function(btn) {
     btn.addEventListener("click", function(e) {
       e.stopPropagation();
+      var proj = getActiveProject();
+      if (!proj) return;
       var idx = parseInt(btn.dataset.phase);
-      if (state.currentPhase === idx) {
-        state.currentPhase = -1;
-      } else {
-        state.currentPhase = idx;
-      }
+      proj.currentPhase = (proj.currentPhase === idx) ? -1 : idx;
       saveState();
       render();
     });
@@ -1077,10 +1677,12 @@ function attachCardListeners() {
 }
 
 function togglePhase(idx) {
-  if (state.expandedPhases[idx]) {
-    delete state.expandedPhases[idx];
+  var proj = getActiveProject();
+  if (!proj) return;
+  if (proj.expandedPhases[idx]) {
+    delete proj.expandedPhases[idx];
   } else {
-    state.expandedPhases[idx] = true;
+    proj.expandedPhases[idx] = true;
   }
   saveState();
 
@@ -1092,6 +1694,9 @@ function togglePhase(idx) {
 
 var allExpanded = false;
 document.getElementById("expandAllBtn").addEventListener("click", function() {
+  var proj = getActiveProject();
+  if (!proj) return;
+
   allExpanded = !allExpanded;
   var btn = document.getElementById("expandAllBtn");
   var label = btn.querySelector("span");
@@ -1099,11 +1704,11 @@ document.getElementById("expandAllBtn").addEventListener("click", function() {
   if (allExpanded) {
     label.textContent = "Collapse All";
     btn.querySelector("svg").innerHTML = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>';
-    PHASES.forEach(function(_, i) { state.expandedPhases[i] = true; });
+    PHASES.forEach(function(_, i) { proj.expandedPhases[i] = true; });
   } else {
     label.textContent = "Expand All";
     btn.querySelector("svg").innerHTML = '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
-    state.expandedPhases = {};
+    proj.expandedPhases = {};
   }
 
   saveState();
@@ -1114,15 +1719,28 @@ document.getElementById("expandAllBtn").addEventListener("click", function() {
 });
 
 document.getElementById("siteType").addEventListener("change", function(e) {
-  state.siteType = e.target.value;
+  var proj = getActiveProject();
+  if (!proj) return;
+  proj.siteType = e.target.value;
   saveState();
   render();
 });
 
 document.getElementById("clientName").addEventListener("input", function(e) {
-  state.clientName = e.target.value;
+  var proj = getActiveProject();
+  if (!proj) return;
+  proj.clientName = e.target.value;
   saveState();
-  document.getElementById("clientDisplay").textContent = state.clientName;
+  document.getElementById("clientDisplay").textContent = proj.clientName;
+  // Update the tab label live
+  renderTabs();
+});
+
+document.getElementById("startDate").addEventListener("change", function(e) {
+  var proj = getActiveProject();
+  if (!proj) return;
+  proj.startDate = e.target.value;
+  saveState();
 });
 
 function scrollToPhase(idx) {
@@ -1131,7 +1749,6 @@ function scrollToPhase(idx) {
   var headerHeight = document.querySelector(".header").offsetHeight;
   var top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
   window.scrollTo({ top: top, behavior: "smooth" });
-  // Brief highlight pulse
   el.style.boxShadow = "0 0 0 2px " + PHASES[idx].color;
   setTimeout(function() { el.style.boxShadow = ""; }, 1200);
 }
@@ -1152,11 +1769,8 @@ function attachTooltips() {
     });
     el.addEventListener("mousemove", positionTip);
     el.addEventListener("mouseleave", hideTip);
-    // Touch support
     el.addEventListener("touchstart", function(e) {
-      if (tipActive && tipEl.textContent === el.dataset.tip) {
-        hideTip(); return;
-      }
+      if (tipActive && tipEl.textContent === el.dataset.tip) { hideTip(); return; }
       tipEl.textContent = el.dataset.tip;
       tipEl.classList.add("visible");
       tipActive = true;
@@ -1182,14 +1796,12 @@ function hideTip() {
   tipActive = false;
 }
 
-// Close tooltip on scroll (mobile)
 document.addEventListener("scroll", hideTip, { passive: true });
 
 // ═══════════════════════════════════════════════════════
 // KEYBOARD NAV
 // ═══════════════════════════════════════════════════════
 document.addEventListener("keydown", function(e) {
-  // Escape closes tooltips
   if (e.key === "Escape") { hideTip(); }
 });
 
